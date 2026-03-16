@@ -1,0 +1,28 @@
+[package]
+name = "model-task-eval"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "CLI for evaluating LLM performance on your specific tasks via OpenRouter — quality, cost, latency"
+repository = "https://github.com/aneym/model-task-eval"
+authors = ["Alex Neyman"]
+keywords = ["ai", "llm", "evaluation", "cli", "openrouter"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "mte"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+dirs = "6"
+chrono = { version = "0.4", features = ["serde"] }
+toml = "0.8"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
